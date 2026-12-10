@@ -1,65 +1,89 @@
 # 📊 Finansal AI Analiz Asistanı
 
-Şirketlerin yıllık gelir, gider ve kârlılık verilerini gerçek borsa kaynaklarından çekip, hesaplanan finansal oranlar üzerinden yapay zeka ile doğal dilde yorumlayan bir analiz asistanı.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Claude API](https://img.shields.io/badge/Claude%20API-D97757?logo=anthropic&logoColor=white)
 
-🔗 **Canlı Demo:** [finansal-yorumlama-ai.streamlit.app](https://finansal-yorumlama-ai-kstzitmydrofsg2g3ivuxc.streamlit.app)
+Şirketlerin yıllık gelir, gider ve kârlılık verilerini gerçek borsa kaynaklarından çekip, hesaplanan finansal oranlar üzerinden yapay zekâ ile doğal dilde yorumlayan bir analiz asistanı.
 
-## 🎯 Proje Ne Yapıyor?
+🔗 **Canlı demo:** [finansal-yorumlama-ai.streamlit.app](https://finansal-yorumlama-ai-kstzitmydrofsg2g3ivuxc.streamlit.app)
 
-1. **Veri Çekme:** `yfinance` kütüphanesi ile seçilen şirketlerin (Apple, Microsoft, Tesla, Amazon vb.) gerçek finansal tablolarını (gelir tablosu) çeker.
-2. **Analiz:** Ham finansal verilerden anlamlı oranlar hesaplar — net kâr marjı, brüt kâr marjı, operasyonel kâr marjı, yıllık gelir büyüme oranı.
-3. **Yapay Zeka Yorumlama:** Hesaplanan oranları Claude (Anthropic API) modeline yapılandırılmış şekilde sunarak, kullanıcının sorularına **sadece gerçek verilere dayalı**, uydurmayan cevaplar üretir.
-4. **İnteraktif Sohbet:** Kullanıcı birden fazla şirketi karşılaştırabilir, geçmiş konuşmayı hatırlayan bir sohbet botu ile serbestçe soru sorabilir.
+<img width="951" height="401" alt="Finansal AI Analiz Asistanı ekran görüntüsü" src="https://github.com/user-attachments/assets/5cdce29b-8e34-4961-9e09-563325191ed1" />
 
-## 🛠️ Kullanılan Teknolojiler
+## 🎯 Proje ne yapıyor?
 
-- **Python** — veri işleme ve backend mantığı
-- **yfinance** — gerçek zamanlı finansal veri kaynağı
-- **pandas** — veri temizleme ve oran hesaplama
-- **Anthropic API (Claude)** — doğal dil yorumlama ve sohbet
-- **Streamlit** — web arayüzü ve canlı deploy
+1. **Veri çekme:** `yfinance` kütüphanesi ile seçilen şirketlerin (Apple, Microsoft, Tesla, Amazon vb.) gerçek gelir tablolarını çeker.
+2. **Analiz:** Ham finansal verilerden net kâr marjı, brüt kâr marjı, operasyonel kâr marjı ve yıllık gelir büyüme oranını hesaplar.
+3. **Yapay zekâ ile yorumlama:** Hesaplanan oranları Claude modeline yapılandırılmış biçimde sunar ve kullanıcının sorularına yalnızca bu verilere dayanan cevaplar üretir.
+4. **Etkileşimli sohbet:** Kullanıcı birden fazla şirketi karşılaştırabilir ve önceki soruları hatırlayan bir sohbet botuyla serbestçe soru sorabilir.
 
-## 💡 Öne Çıkan Teknik Detaylar
+## 🏗️ Mimari
 
-- **Halüsinasyon önleme:** LLM'e ham veri yerine, önceden hesaplanmış ve doğrulanmış oranlar sunularak modelin uydurma yapması engellendi (RAG'e benzer bir yaklaşım).
-- **System prompt ile davranış sınırlama:** Bot, elindeki veri dışına çıkmayacak şekilde talimatlandırıldı; sorulan bir şirket veri setinde yoksa bunu açıkça belirtiyor.
-- **Konuşma hafızası:** `session_state` ile kullanıcı-bot arasındaki konuşma geçmişi korunuyor, bot önceki soruları hatırlayarak bağlamsal cevaplar veriyor.
+```text
+yfinance ──► pandas ile oran hesaplama ──► yapılandırılmış veri metni
+                                                   │
+Kullanıcı sorusu ──► Streamlit sohbet ──► Claude API (system prompt + veri + konuşma geçmişi)
+                                                   │
+                                     Veriye dayalı cevap ──► Streamlit arayüzü
+```
 
-## 🚀 Yerelde Çalıştırma
+## 💡 Öne çıkan teknik detaylar
+
+- **Uydurmayı (halüsinasyonu) önleme:** Modele ham veri yerine önceden hesaplanmış ve doğrulanmış oranlar veriliyor. Bu, RAG'e benzer bir yaklaşım.
+- **System prompt ile davranışı sınırlama:** Bot, elindeki verinin dışına çıkmayacak şekilde talimatlandırıldı. Sorulan şirket veri setinde yoksa bunu açıkça söylüyor.
+- **Konuşma hafızası:** Streamlit `session_state` ile konuşma geçmişi korunuyor. Bot önceki soruları hatırlayarak bağlama uygun cevap veriyor.
+
+## 🛠️ Kullanılan teknolojiler
+
+| Katman | Teknoloji |
+|---|---|
+| Veri kaynağı | yfinance |
+| Veri işleme | Python, pandas |
+| Yapay zekâ | Anthropic Claude API |
+| Arayüz ve yayın | Streamlit, Streamlit Community Cloud |
+| Grafik | matplotlib |
+
+## 🚀 Yerelde çalıştırma
 
 ```bash
 # Depoyu klonla
 git clone https://github.com/gammzze/finansal-yorumlama-ai.git
 cd finansal-yorumlama-ai
 
-# Sanal ortam oluştur ve aktive et
+# Sanal ortam oluştur ve etkinleştir
 conda create -n finansal python=3.11
 conda activate finansal
 
 # Gerekli kütüphaneleri kur
 pip install -r requirements.txt
 
-# .env dosyası oluştur, içine kendi API key'ini ekle
-echo ANTHROPIC_API_KEY=senin_key_in > .env
+# .env dosyası oluştur ve kendi API anahtarını ekle
+echo ANTHROPIC_API_KEY=senin_anahtarin > .env
 
 # Uygulamayı başlat
 streamlit run app.py
 ```
 
-## 📸 Ekran Görüntüleri
+## 📁 Proje yapısı
 
+```text
+finansal-yorumlama-ai/
+├── app.py          # Streamlit uygulaması: veri, oranlar, tablo ve sohbet
+├── veri_cek.py     # yfinance ile veri çekme ve oran hesaplama
+├── yorumla.py      # Tek şirket için yapay zekâ yorumu (komut satırı)
+├── chatbot.py      # Komut satırı sohbet botu
+├── grafik_ciz.py   # Kâr marjı karşılaştırma grafiği
+└── requirements.txt
+```
 
-<img width="951" height="401" alt="Ekran görüntüsü 2026-07-25 184831" src="https://github.com/user-attachments/assets/5cdce29b-8e34-4961-9e09-563325191ed1" />
+## 📌 Gelecek planları
 
-
-## 📌 Gelecek Planları
-
-- [ ] Likidite ve borçluluk oranları eklenmesi
+- [ ] Likidite ve borçluluk oranlarının eklenmesi
 - [ ] Sektör ortalamasıyla karşılaştırma
 - [ ] PDF rapor çıktısı
 - [ ] Kullanıcının kendi CSV/Excel verisini yükleyebilmesi
 
 ## 👤 Geliştirici
 
-**Gamze Ayar**
-Kocaeli Üniversitesi — Bilişim Sistemleri Mühendisliği
+**Gamze Ayar** · Kocaeli Üniversitesi, Bilişim Sistemleri Mühendisliği · [GitHub](https://github.com/gammzze)
